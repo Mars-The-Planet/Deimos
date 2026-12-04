@@ -26,7 +26,7 @@ import java.util.List;
 
 import static com.mars.deimos.Constants.MOD_ID;
 
-@Mixin(value = RecipeManager.class, priority = 1100)
+@Mixin(value = RecipeManager.class, priority = 1050)
 public class RecipeManagerMixin {
     @Shadow @Final
     private HolderLookup.Provider registries;

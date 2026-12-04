@@ -66,7 +66,12 @@ public class DeimosRecipeGenerator {
             for (int i = 0; i < row.length(); i++) {
                 String potentialKey = String.valueOf(row.charAt(i));
                 if (!Objects.equals(potentialKey, " ") && !keys.contains(potentialKey)) {
-                    keyList.addProperty(potentialKey, (Identifier.parse(inputs.get(keyCounter))).toString());
+                    String input = inputs.get(keyCounter);
+                    String formatted = input.startsWith("#")
+                            ? "#" + Identifier.parse(input.substring(1))
+                            : Identifier.parse(input).toString();
+                    keyList.addProperty(potentialKey, formatted);
+
                     keys.add(potentialKey);
                     keyCounter++;
                 }
@@ -127,7 +132,7 @@ public class DeimosRecipeGenerator {
 
         for (int i = 0; i < keys.size(); ++i) {
             if(type.get(i).matches("tag"))
-                keyList.addProperty(keys.get(i) + "", (Identifier.parse("#" + items.get(i))).toString());
+                keyList.addProperty(keys.get(i) + "", "#" + Identifier.parse(items.get(i)));
             else
                 keyList.addProperty(keys.get(i) + "", (Identifier.parse(items.get(i))).toString());
         }
