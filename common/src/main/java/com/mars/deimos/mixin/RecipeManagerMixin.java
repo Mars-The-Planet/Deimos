@@ -15,7 +15,7 @@ import java.util.Map;
 import static com.mars.deimos.Constants.MOD_ID;
 import static com.mars.deimos.datagen.DeimosRecipeGenerator.RECIPES;
 
-@Mixin(value = RecipeManager.class, priority = 1100)
+@Mixin(value = RecipeManager.class, priority = 1050)
 public class RecipeManagerMixin {
     @Inject(method = "apply*", at = @At("HEAD"))
     public void interceptApply(Map<ResourceLocation, JsonElement> map, ResourceManager resourceManager, ProfilerFiller profiler, CallbackInfo info) {

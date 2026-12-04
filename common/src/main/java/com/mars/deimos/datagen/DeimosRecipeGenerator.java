@@ -19,7 +19,6 @@ public class DeimosRecipeGenerator {
 
         JsonObject ingredients = new JsonObject();
         ingredients.addProperty(input.startsWith("#") ? "tag" : "item", (ResourceLocation.parse(input.replace("#", ""))).toString());
-        (ResourceLocation.parse(input)).toString();
 
         JsonArray ingredientsArray = new JsonArray();
         ingredientsArray.add(ingredients);
@@ -74,7 +73,11 @@ public class DeimosRecipeGenerator {
                 String potentialKey = String.valueOf(row.charAt(i));
                 if (!Objects.equals(potentialKey, " ") && !keys.contains(potentialKey)) {
                     individualKey = new JsonObject();
-                    individualKey.addProperty(inputs.get(keyCounter).startsWith("#") ? "tag" : "item", (ResourceLocation.parse(inputs.get(keyCounter))).toString());
+
+                    String input = inputs.get(keyCounter);
+                    boolean isTag = input.startsWith("#");
+                    individualKey.addProperty(isTag ? "tag" : "item", ResourceLocation.parse(isTag ? input.substring(1) : input).toString());
+
                     keyList.add(potentialKey, individualKey);
                     keys.add(potentialKey);
                     keyCounter++;
