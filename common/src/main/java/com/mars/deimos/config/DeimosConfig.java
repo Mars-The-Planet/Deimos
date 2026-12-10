@@ -306,6 +306,8 @@ public abstract class DeimosConfig {
             this.modid = modid;
             this.translationPrefix = modid + ".deimosconfig.";
             loadValues();
+            var tabNavBuilder = MenuTabBar.builder(tabManager, this.width);
+
             for (EntryInfo e : DeimosConfig.entries) {
                 if (e.modid.equals(modid)) {
                     String tabId = e.field.isAnnotationPresent((Class) Entry.class) ? ((Entry)e.field.<Entry>getAnnotation(Entry.class)).category() : ((Comment)e.field.<Comment>getAnnotation(Comment.class)).category();
@@ -313,7 +315,8 @@ public abstract class DeimosConfig {
                     if (!Language.getInstance().has(name) && tabId.equals("default"))
                         name = this.translationPrefix + "title";
                     if (!this.tabs.containsKey(name)) {
-                        GridLayoutTab gridLayoutTab = new GridLayoutTab((Component)Component.translatable(name));
+                        GridLayoutTab gridLayoutTab = new GridLayoutTab();
+                        tabNavBuilder.addTab(Component.translatable(name), gridLayoutTab);
                         e.tab = (Tab)gridLayoutTab;
                         this.tabs.put(name, gridLayoutTab);
                         continue;
@@ -322,7 +325,8 @@ public abstract class DeimosConfig {
                 }
             }
 
-            this.tabNavigation = MenuTabBar.builder(this.tabManager, this.width).addTabs((Tab[])this.tabs.values().toArray((Object[])new Tab[0])).build();
+            tabNavigation = tabNavBuilder.build();
+            //this.tabNavigation = MenuTabBar.builder(this.tabManager, this.width).addTabs((Tab[])this.tabs.values().toArray((Object[])new Tab[0])).build();
             //this.tabNavigation.arrangeElements();
             this.tabNavigation.selectTab(0, false);
             this.prevTab = this.tabManager.getCurrentTab();
@@ -583,10 +587,10 @@ public abstract class DeimosConfig {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
             this.buttons.forEach(b -> {
                 b.setY(this.getY());
-                b.extractRenderState(context, mouseX, mouseY, tickDelta);
+                b.extractRenderState(context);
             });
             if (this.text != null && (!this.text.getString().contains("spacer") || !this.buttons.isEmpty())) {
                 int wrappedY = this.getY() + 5;
