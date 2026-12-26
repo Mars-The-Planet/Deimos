@@ -22,14 +22,15 @@ public class DeimosRecipeHolders {
     private static final HolderOwner<Recipe<?>> OWNER = new HolderOwner<>() {};
 
     @SuppressWarnings("unchecked")
-    public static List<Holder.Reference<Recipe<?>>> build(HolderLookup.Provider registries) {
-        if (DeimosRecipeGenerator.RECIPES == null) return List.of();
+    public static List<Holder.Reference<Recipe<?>>> build(RegistryOps<JsonElement> ops,
+                                                          List<JsonElement> recipes,
+                                                          int startIndex) {
+        if (recipes == null || recipes.isEmpty()) return List.of();
 
-        RegistryOps<JsonElement> ops = registries.createSerializationContext(JsonOps.INSTANCE);
         List<Holder.Reference<Recipe<?>>> result = new ArrayList<>();
-        int i = 0;
+        int i = startIndex;
 
-        for (JsonElement json : DeimosRecipeGenerator.RECIPES) {
+        for (JsonElement json : recipes) {
             ResourceKey<Recipe<?>> key = ResourceKey.create(
                     Registries.RECIPE,
                     Identifier.fromNamespaceAndPath(MOD_ID, "deimosgeneratedcrafting" + i++));
