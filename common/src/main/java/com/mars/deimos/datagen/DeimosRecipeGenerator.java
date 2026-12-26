@@ -1,6 +1,7 @@
 package com.mars.deimos.datagen;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import net.minecraft.resources.Identifier;
 
@@ -10,7 +11,9 @@ import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 public class DeimosRecipeGenerator {
-    public static List<JsonObject> RECIPES = new ArrayList<>();
+    public static final Object LOCK = new Object();
+    public static final List<JsonElement> STATIC_RECIPES = new CopyOnWriteArrayList<>();
+    public static volatile List<JsonElement> RECIPES = STATIC_RECIPES;
 
     public static final List<DeimosRecipeProvider> PROVIDERS = new CopyOnWriteArrayList<>();
 
